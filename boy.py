@@ -188,4 +188,4 @@ class Boy:
         if group == 'boy:ball':
             self.ball_count += 1
         elif group == 'zombie:boy':
-            print("HIT by zombie")
+            game_framework.quit()
