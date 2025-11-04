@@ -64,3 +64,5 @@ class Zombie:
         if group == 'zombie:ball':
             self.hp -= 1
             self.y -= 50
+            if self.hp <= 0:
+                game_world.remove_object(self)
