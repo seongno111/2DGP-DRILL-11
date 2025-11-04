@@ -11,6 +11,7 @@ from zombie import Zombie
 
 boy = None
 
+
 def handle_events():
     event_list = get_events()
     for event in event_list:
@@ -23,16 +24,30 @@ def handle_events():
 
 def init():
     global boy
+    global balls
 
     grass = Grass()
     game_world.add_object(grass, 0)
+    game_world.add_collision_pair('grass:ball', grass, None)
 
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    balls = [Ball(random.randint(100, 1600-100), 60, 0) for _ in range(30)]
+    game_world.add_objects(balls, 1)
+
+    zombies = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombies, 1)
+
+    # 소년과 볼 사이에 충돌검사가 필요하다는 정보를 추가
+    game_world.add_collision_pair('boy:ball', boy, None)
+    for ball in balls:
+        game_world.add_collision_pair('boy:ball', None, ball)
+
 
 def update():
     game_world.update()
+    game_world.handle_collisions()
 
 
 def draw():
